@@ -33,3 +33,6 @@ Config.SeeDistance = 150.0
 Config.HeliSeeDistance = 750.0
 Config.TickMs = 250
 Config.GreyFlashMs = 1000
+Config.EnableSearchHints = false
+Config.SearchHintIntervalMs = 30000
+Config.SearchHintOffsetMetres = 40.0

@@ -1,6 +1,7 @@
 local lastSeen = nil
 local unseenSince = nil
 local lastFlashAt = 0
+local lastHintAt = 0
 local greyFlash = false
 
 local function starIndex(stars)
@@ -154,6 +155,15 @@ CreateThread(function()
                 LocalPlayer.state:set('pvpWantedSearchAnchor', nil, false)
                 pinSearch(coords)
             else
+                if Config.EnableSearchHints and lastSeen and (now - lastHintAt) >= (Config.SearchHintIntervalMs or 30000) then
+                    lastHintAt = now
+                    local offset = Config.SearchHintOffsetMetres or 40.0
+                    lastSeen = vec3(
+                        lastSeen.x + math.random(-offset, offset),
+                        lastSeen.y + math.random(-offset, offset),
+                        lastSeen.z
+                    )
+                end
                 pinSearch(lastSeen)
                 if not unseenSince then
                     unseenSince = now
