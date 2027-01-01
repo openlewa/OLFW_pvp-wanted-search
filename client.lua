@@ -157,7 +157,8 @@ CreateThread(function()
             else
                 if Config.EnableSearchHints and lastSeen and (now - lastHintAt) >= (Config.SearchHintIntervalMs or 30000) then
                     lastHintAt = now
-                    local offset = Config.SearchHintOffsetMetres or 40.0
+                    -- math.random braucht ganzzahlige Grenzen (Lua 5.4/5.5): Nachkommastellen abschneiden
+                    local offset = math.floor(Config.SearchHintOffsetMetres or 40.0)
                     lastSeen = vec3(
                         lastSeen.x + math.random(-offset, offset),
                         lastSeen.y + math.random(-offset, offset),

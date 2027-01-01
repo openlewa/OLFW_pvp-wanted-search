@@ -3,6 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'pvp-wanted-search'
+author 'openlewa'
 description 'Inner and outer wanted search with separate unseen escape times'
 version '1.0.0'
 
